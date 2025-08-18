@@ -1,16 +1,27 @@
 #include <iostream>
-#include <iomanip>  // for hex and setw (just learned about them lol)
+#include <iomanip>
+#include <thread>
+#include <chrono>
+
 using namespace std;
+using namespace this_thread;
+using namespace chrono;
 
 int main() {
-    cout << "enter stuff, and i'll convert them to hexidecimal:\n";
-    // input stuffs
-    string input;
-    cin >> input;
+    cout << "enter anything, and I'll convert it to hexadecimal.\n";
+    
+    while (true) {
+        sleep_for(milliseconds(500));
 
-    for (int i = 0; input[i] != '\0'; ++i) {
-        // print each character as a two-digit hexadecimal
-        cout << hex << setw(2) << setfill('0') << (int)(unsigned char)input[i] << " ";
+        cout << "enter here: ";
+        string input;
+        getline(cin, input);
+
+        for (char c : input) {
+            cout << hex << setw(2) << setfill('0') << (int)(unsigned char)c << " ";
+        }
+
+        cout << endl;
     }
 
     return 0;
